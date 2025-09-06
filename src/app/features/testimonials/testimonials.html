@@ -1,0 +1,26 @@
+<!-- src/app/components/testimonial/testimonial.html -->
+<div class="container my-4">
+  <h2 class="mb-4">Testimonials</h2>
+
+  <!-- Form -->
+  <form [formGroup]="form" (ngSubmit)="addTestimonial()" class="mb-4">
+    <input formControlName="name" placeholder="Name" class="form-control mb-2" />
+    <input formControlName="role" placeholder="Role" class="form-control mb-2" />
+    <textarea formControlName="message" placeholder="Message" class="form-control mb-2"></textarea>
+    <button class="btn btn-primary" type="submit" [disabled]="form.invalid">Add Testimonial</button>
+  </form>
+
+  <!-- Testimonials List -->
+  <div *ngFor="let t of testimonials" class="card mb-3 shadow-sm">
+    <div class="card-body">
+      <h5>{{ t.name }} <small class="text-muted">({{ t.role }})</small></h5>
+      <p>{{ t.message }}</p>
+      <button class="btn btn-warning btn-sm me-2" (click)="updateTestimonial(t._id!, { message: 'Updated message!' })">
+        Update
+      </button>
+      <button class="btn btn-danger btn-sm" (click)="deleteTestimonial(t._id!)">
+        Delete
+      </button>
+    </div>
+  </div>
+</div>

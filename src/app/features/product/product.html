@@ -1,0 +1,81 @@
+<div class="container mt-5">
+
+  <!-- Product Form -->
+  <div class="card mb-4 shadow-sm">
+    <div class="card-header bg-primary text-white">
+      <h4>{{ isEditing ? 'Edit Product' : 'Create Product' }}</h4>
+    </div>
+    <div class="card-body">
+      <form [formGroup]="productForm" (ngSubmit)="saveProduct()">
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Title</label>
+            <input type="text" class="form-control" formControlName="title">
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Category</label>
+            <select class="form-select" formControlName="categoryId">
+              <option value="" disabled>Select Category</option>
+              <option *ngFor="let cat of categories" [value]="cat._id">{{ cat.name }}</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Price</label>
+            <input type="number" class="form-control" formControlName="price">
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Stock</label>
+            <input type="number" class="form-control" formControlName="stock">
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Description</label>
+          <textarea class="form-control" formControlName="description" rows="3"></textarea>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Image</label>
+          <input type="file" class="form-control" (change)="handleFileInput($event)">
+        </div>
+
+        <!-- زرار Create / Update -->
+        <div class="d-flex">
+          <button type="submit" class="btn btn-success me-2">
+            {{ isEditing ? 'Update Product' : 'Create Product' }}
+          </button>
+          <button type="button" class="btn btn-secondary" (click)="resetForm()" *ngIf="isEditing">
+            Cancel
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- Product List -->
+  <div class="row">
+    <div class="col-md-4 mb-3" *ngFor="let product of products">
+      <div class="card h-100 shadow-sm">
+        <img *ngIf="product.images" [src]="getFullImageUrl(product.images)" class="card-img-top" alt="{{ product.title }}">
+        <div class="card-body">
+          <h5 class="card-title">{{ product.title }}</h5>
+          <p class="card-text">{{ product.description }}</p>
+          <p class="mb-1"><strong>Price:</strong> ${{ product.price }}</p>
+          <p class="mb-1"><strong>Stock:</strong> {{ product.stock }}</p>
+          <p class="mb-1"><strong>Category:</strong> {{ product.categoryName }}</p>
+        </div>
+        <div class="card-footer d-flex justify-content-between">
+          <button class="btn btn-sm btn-warning" (click)="editProduct(product)">Edit</button>
+          <button class="btn btn-sm btn-danger" (click)="deleteProduct(product._id)">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+  

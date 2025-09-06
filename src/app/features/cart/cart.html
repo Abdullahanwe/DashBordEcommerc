@@ -1,0 +1,23 @@
+<div class="container mt-4" *ngIf="cart?.items?.length; else emptyCart">
+  <h4>My Cart ({{ cart.totalItems }} items)</h4>
+
+  <div class="row">
+    <div class="col-md-6 mb-3" *ngFor="let item of cart.items">
+      <div class="card p-3">
+        <h5>{{ item.product.name }}</h5>
+        <p>Price: ${{ item.price }}</p>
+        <p>
+          Quantity:
+          <input type="number" [value]="item.quantity" (change)="updateQuantity(item, $event.target.value)">
+        </p>
+        <button class="btn btn-danger btn-sm" (click)="removeFromCart(item.product._id)">Remove</button>
+      </div>
+    </div>
+  </div>
+
+  <h5>Total: ${{ cart.totalPrice }}</h5>
+</div>
+
+<ng-template #emptyCart>
+  <p>Your cart is empty.</p>
+</ng-template>

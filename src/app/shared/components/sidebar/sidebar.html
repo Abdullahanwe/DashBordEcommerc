@@ -1,0 +1,67 @@
+<div class="sidebar-wrapper" [class.collapsed]="isCollapsed">
+    <button class="sidebar-toggle" (click)="toggleCollapse()">
+        <i [class]="isCollapsed ? 'bi bi-chevron-right' : 'bi bi-chevron-left'"></i>
+    </button>
+
+    <div class="sidebar">
+        <!-- Mobile Toggle Button -->
+        <div class="d-lg-none p-3 text-end mobile-toggle">
+            <button class="btn btn-sm btn-outline-light" (click)="toggleCollapse()">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+
+        <!-- Logo -->
+        <div class="sidebar-header">
+            <h4 class="logo-text">DashBoard</h4>
+            <div class="logo-icon">
+                <i class="bi bi-kanban"></i>
+            </div>
+        </div>
+
+        <!-- Navigation Links -->
+        <div class="flex-grow-1 d-flex flex-column">
+            <!-- Links for logged-in users only -->
+            <ul class="nav flex-column flex-grow-1 p-2" *ngIf="isLoggedIn">
+                <li class="nav-item" *ngFor="let item of navItems">
+                    <a [routerLink]="item.link" routerLinkActive="active"
+                        class="nav-link d-flex align-items-center">
+                        <i [class]="item.icon"></i>
+                        <span>{{ item.label }}</span>
+                        <div class="nav-link-tooltip">{{ item.label }}</div>
+                    </a>
+                </li>
+            </ul>
+
+            <!-- User Info -->
+            <div *ngIf="isLoggedIn" class="user-section">
+                <div class="user-info">
+                    <a class="user-email" routerLink="/profile">
+                        <i class="bi bi-person-circle me-2"></i>{{ user?.email }}
+                    </a>
+                    <button class="logout-btn" (click)="logout()">
+                        <i class="bi bi-box-arrow-right me-1"></i>
+                        <span>Logout</span>
+                        <div class="logout-tooltip">Logout</div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Login/Signup for guests -->
+            <div *ngIf="!isLoggedIn" class="guest-links">
+                <div class="guest-buttons">
+                    <a class="guest-btn login-btn" routerLink="/login">
+                        <i class="bi bi-box-arrow-in-right me-1"></i>
+                        <span>Login</span>
+                        <div class="guest-tooltip">Login</div>
+                    </a>
+                    <a class="guest-btn signup-btn" routerLink="/signup">
+                        <i class="bi bi-person-plus me-1"></i>
+                        <span>Signup</span>
+                        <div class="guest-tooltip">Signup</div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
